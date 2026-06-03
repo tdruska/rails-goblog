@@ -7,3 +7,9 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+user = User.where(email: "tdruskic@gmail.com").first_or_initialize
+user.update!(
+  password: "12341234",
+  password_confirmation: "12341234"
+)
