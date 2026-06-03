@@ -1,4 +1,9 @@
-<h1>Blog!</h1>
+<div>
+    <h1>Blog!</h1>
+    <% if user_signed_in? %>
+      <%= link_to "New post", new_post_path %>
+    <% end %>
+</div>
 
 <% @posts.each do |post| %>
     <div>
