@@ -3,8 +3,8 @@ class PostsController < ApplicationController
   before_action :set_blog_post, except: %i[index new create]
 
   def index
-    scope = user_signed_in? ? Post.sorted : Post.published
-    @pagy, @posts = pagy(:countish, scope, limit: 5)
+    collection = user_signed_in? ? Post.sorted : Post.published
+    @pagy, @posts = pagy(:countish, collection, limit: 5)
   end
 
   def show
