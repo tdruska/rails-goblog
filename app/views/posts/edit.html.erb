@@ -1,7 +1,9 @@
 <h1>Edit post</h1>
 
-<%= render partial: "form", locals: {post: @post} %>
+<% content_for "form_actions" do %>
+    <%= button_to "Delete", @post, method: :delete, data: {
+      turbo_confirm: "Are you sure?"
+    } %>
+<% end %>
 
-<%= button_to "Delete", @post, method: :delete, data: {
-  turbo_confirm: "Are you sure?"
-} %>
+<%= render partial: "form", locals: { post: @post } %>
