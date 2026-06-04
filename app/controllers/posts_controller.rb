@@ -49,7 +49,7 @@ class PostsController < ApplicationController
   end
 
   def post_params
-    params.expect(post: [ :title, :body, :published_at ])
+    params.expect(post: [ :title, :content, :published_at ])
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path
   end
