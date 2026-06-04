@@ -12,7 +12,7 @@
             <% if post.draft? %>
               <small class="w-fit text-xs bg-slate-800 text-slate-200 rounded-lg px-2">Draft</small>
             <% elsif post.scheduled? %>
-              <small class="w-fit text-xs bg-blue-800 text-blue-200 rounded-lg px-2">Scheduled</small>
+              <small class="w-fit text-xs bg-blue-800 text-blue-100 rounded-lg px-2">Scheduled</small>
             <% end %>
         </h2>
         <p><%= post.body %></p>
