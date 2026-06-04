@@ -1,10 +1,17 @@
 class Posts::CoverImagesController < ApplicationController
+  include ActionView::RecordIdentifier
+
   before_action :authenticate_user!
   before_action :set_blog_post
 
   def destroy
     @post.cover_image.purge_later
-    redirect_to edit_post_path(@post)
+    respond_to do |format|
+      format.html { redirect_to edit_post_path(@post) }
+      format.turbo_stream {
+        render turbo_stream: turbo_stream.remove(dom_id(@post, :cover_image))
+      }
+    end
   end
 
   private
