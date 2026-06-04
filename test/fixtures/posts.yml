@@ -3,14 +3,14 @@
 published:
   title: Published blog post
   body: Dummy content
-  published_at: 2025-01-01 00:00:00
+  published_at: <%= 1.year.ago %>
 
 draft:
   title: Draft blog post
   body: Dummy content
-  published_at: ""
+  published_at: null
 
 scheduled:
   title: Scheduled blog post
   body: Dummy content
-  published_at: 2028-01-01 00:00:00
+  published_at: <%= 1.year.from_now %>
