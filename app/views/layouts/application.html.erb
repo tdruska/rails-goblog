@@ -23,11 +23,16 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="prose mx-auto">
+  <body>
     <p class="notice"><%= notice %></p>
     <p class="alert"><%= alert %></p>
 
-    <nav>
+    <nav class="prose max-w-none px-4 py-3 mb-4 flex justify-between items-center border-b border-b-slate-400">
+        <div class="flex items-center gap-4">
+            <%= link_to "Home", root_path %>
+            <%= link_to "New post", new_post_path if user_signed_in? %>
+        </div>
+
         <% if user_signed_in? %>
             <%= button_to "Log out", destroy_user_session_path, method: :delete %>
         <% else %>
@@ -35,6 +40,8 @@
         <% end %>
     </nav>
 
-    <%= yield %>
+    <main class="prose mx-auto">
+        <%= yield %>
+    </main>
   </body>
 </html>
