@@ -1,9 +1,16 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  title: MyString
-  body: MyText
+published:
+  title: Published blog post
+  body: Dummy content
+  published_at: 2025-01-01 00:00:00
 
-two:
-  title: MyString
-  body: MyText
+draft:
+  title: Draft blog post
+  body: Dummy content
+  published_at: ""
+
+scheduled:
+  title: Scheduled blog post
+  body: Dummy content
+  published_at: 2028-01-01 00:00:00
