@@ -2,27 +2,29 @@
   <% if f.object.errors.any? %>
     <div>
         <% f.object.errors.full_messages.each do |message| %>
-          <div>
-              <%= message %>
-          </div>
+            <div>
+                <%= message %>
+            </div>
         <% end %>
     </div>
   <% end %>
 
-    <div>
-        <%= f.label :title %>
-        <%= f.text_field :title %>
-    </div>
+  <div class="mb-4">
+    <%= f.label :title, class: "block font-bold" %>
+    <%= f.text_field :title %>
+  </div>
 
-    <div>
-        <%= f.label :content %>
-        <%= f.rich_text_area :content %>
-    </div>
+  <div class="mb-4">
+    <%= f.label :content, class: "block font-bold" %>
+    <%= f.rich_text_area :content %>
+  </div>
 
-    <div>
-        <%= f.label :published_at %>
-        <%= f.datetime_select :published_at, include_blank: true %>
-    </div>
+  <div class="mb-4">
+    <%= f.label :published_at, class: "block font-bold" %>
+    <%= f.datetime_select :published_at, include_blank: true %>
+  </div>
 
+  <div class="pt-4 mt-8 flex justify-end border-t border-t-gray-200">
     <%= f.submit %>
+  </div>
 <% end %>
