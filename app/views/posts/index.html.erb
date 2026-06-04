@@ -6,7 +6,7 @@
 </div>
 
 <% @posts.each do |post| %>
-    <div>
+    <div class="p-2 border-b border-b-gray-300 rounded-b-md">
         <h2 class="mb-2 flex flex-col gap-1">
             <%= link_to post.title, post %>
             <% if post.draft? %>
