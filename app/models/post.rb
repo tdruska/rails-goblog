@@ -2,7 +2,7 @@ class Post < ApplicationRecord
   validates :title, presence: true
   validates :body, presence: true
 
-  scope :sorted, -> { order published_at: :asc, updated_at: :asc }
+  scope :sorted, -> { order(arel_table[:published_at].desc.nulls_last).order(updated_at: :desc) }
   scope :draft, -> { where published_at: nil }
   scope :published, -> { where "published_at <= ?", Time.new }
   scope :scheduled, -> { where "published_at > ?", Time.new }
