@@ -5,6 +5,7 @@
 <% @posts.each do |post| %>
     <div class="p-2 border-b border-b-gray-300 rounded-b-md">
         <h2 class="mb-2 flex flex-col gap-1">
+            <%= image_tag post.cover_image, alt: "#{post.title} cover", class: "max-w-40 not-prose" if post.cover_image.present? %>
             <%= link_to post.title, post %>
             <% if post.draft? %>
               <small class="w-fit text-xs bg-slate-800 text-slate-200 rounded-lg px-2">Draft</small>

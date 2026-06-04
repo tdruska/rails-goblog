@@ -1,6 +1,4 @@
-<% if @post.cover_image.present? %>
-  <%= image_tag @post.cover_image, alt: "#{@post.title} cover" %>
-<% end %>
+<%= image_tag @post.cover_image, alt: "#{@post.title} cover" if @post.cover_image.present? %>
 
 <h1><%= @post.title %></h1>
 <p><%= @post.content %></p>
