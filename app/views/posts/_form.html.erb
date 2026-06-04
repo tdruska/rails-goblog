@@ -16,7 +16,13 @@
 
   <div class="mb-4">
     <%= f.label :cover_image, class: "block font-bold" %>
-    <%= image_tag f.object.cover_image, alt: "#{f.object.title} cover", class: "max-w-40 not-prose" if f.object.cover_image.present? %>
+    <% if f.object.cover_image.present? %>
+        <%= image_tag f.object.cover_image, alt: "#{f.object.title} cover", class: "max-w-40 not-prose" %>
+        <%= link_to "Remove cover", post_cover_image_path(f.object), data: {
+          turbo_method: :delete,
+          turbo_confirm: "Are you sure?"
+        } %>
+    <% end %>
     <%= f.file_field :cover_image %>
   </div>
 
