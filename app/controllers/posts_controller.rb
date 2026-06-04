@@ -1,9 +1,12 @@
 class PostsController < ApplicationController
+  include Pagy::Method
+
   before_action :authenticate_user!, except: %i[index show]
   before_action :set_blog_post, except: %i[index new create]
 
   def index
-    @posts = user_signed_in? ? Post.sorted : Post.published
+    scope = user_signed_in? ? Post.sorted : Post.published
+    @pagy, @posts = pagy(:countish, scope, limit: 5)
   end
 
   def show
