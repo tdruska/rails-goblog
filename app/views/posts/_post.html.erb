@@ -1,0 +1,12 @@
+<div class="px-4 py-3 shadow-lg rounded-lg bg-slate-100">
+    <h2 class="mt-0 mb-2 flex flex-col gap-1">
+        <%= image_tag post.cover_image, alt: "#{post.title} cover", class: "max-w-40 not-prose" if post.cover_image.present? %>
+        <%= link_to post.title, post %>
+        <% if post.draft? %>
+          <small class="w-fit text-xs bg-slate-800 text-slate-200 rounded-lg px-2">Draft</small>
+        <% elsif post.scheduled? %>
+          <small class="w-fit text-xs bg-blue-800 text-blue-100 rounded-lg px-2">Scheduled</small>
+        <% end %>
+    </h2>
+    <p><%= post.content %></p>
+</div>

@@ -1,3 +1,11 @@
-<h1>Create post</h1>
+<% content_for :frame_title do %>
+  <h1>Create post</h1>
+<% end %>
 
-<%= render partial: "form", locals: {post: @post} %>
+<% content_for :frame_body do %>
+    <div class="px-4 py-3 shadow-lg rounded-lg bg-slate-100">
+        <%= render partial: "form", locals: {post: @post} %>
+    </div>
+<% end %>
+
+<%= render partial: "frame" %>

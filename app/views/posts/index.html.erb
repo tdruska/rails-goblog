@@ -1,24 +1,19 @@
-<div>
-    <h1>Blog!</h1>
-</div>
+<% content_for :frame_title do %>
+  <h1>Blog!</h1>
+<% end %>
 
-<% @posts.each do |post| %>
-    <div class="p-2 border-b border-b-gray-300 rounded-b-md">
-        <h2 class="mb-2 flex flex-col gap-1">
-            <%= image_tag post.cover_image, alt: "#{post.title} cover", class: "max-w-40 not-prose" if post.cover_image.present? %>
-            <%= link_to post.title, post %>
-            <% if post.draft? %>
-              <small class="w-fit text-xs bg-slate-800 text-slate-200 rounded-lg px-2">Draft</small>
-            <% elsif post.scheduled? %>
-              <small class="w-fit text-xs bg-blue-800 text-blue-100 rounded-lg px-2">Scheduled</small>
-            <% end %>
-        </h2>
-        <p><%= post.content %></p>
+<% content_for :frame_body do %>
+    <div class="flex flex-col gap-8">
+        <% @posts.each do |post| %>
+          <%= render partial: "post", locals: { post: post } %>
+        <% end %>
     </div>
+
+    <% if @pagy.last > 1 %>
+      <div class="mt-16 mb-32 flex justify-center">
+          <%== @pagy.series_nav %>
+      </div>
+    <% end %>
 <% end %>
 
-<% if @pagy.last > 1 %>
-  <div class="mt-4 mb-16 flex justify-center">
-      <%== @pagy.series_nav %>
-  </div>
-<% end %>
+<%= render partial: "frame" %>
