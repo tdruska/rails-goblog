@@ -9,6 +9,7 @@
     input[type="url"],
     input[type="tel"],
     input[type="date"],
+    input[type="file"],
     textarea {
         @apply w-full rounded-lg border border-neutral-300 bg-white px-4 py-2.5 text-sm text-neutral-800 placeholder-neutral-400 shadow-sm transition-colors;
         @apply focus:border-neutral-500 focus:outline-none focus:ring-1 focus:ring-neutral-500;

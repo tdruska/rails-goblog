@@ -15,6 +15,11 @@
   </div>
 
   <div class="mb-4">
+    <%= f.label :cover_image, class: "block font-bold" %>
+    <%= f.file_field :cover_image %>
+  </div>
+
+  <div class="mb-4">
     <%= f.label :content, class: "block font-bold" %>
     <%= f.rich_text_area :content %>
   </div>
