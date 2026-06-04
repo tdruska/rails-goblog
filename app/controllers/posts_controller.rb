@@ -3,7 +3,7 @@ class PostsController < ApplicationController
   before_action :set_blog_post, except: %i[index new create]
 
   def index
-    @posts = Post.all
+    @posts = user_signed_in? ? Post.all : Post.published
   end
 
   def show
@@ -41,11 +41,15 @@ class PostsController < ApplicationController
   private
 
   def set_blog_post
-    @post = Post.find(params[:id])
+    if user_signed_in?
+      @post = Post.find(params[:id])
+    else
+      @post = Post.published.find(params[:id])
+    end
   end
 
   def post_params
-    params.expect(post: [ :title, :body ])
+    params.expect(post: [ :title, :body, :published_at ])
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path
   end

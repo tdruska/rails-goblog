@@ -19,5 +19,10 @@
         <%= f.text_area :body %>
     </div>
 
+    <div>
+        <%= f.label :published_at %>
+        <%= f.datetime_select :published_at, include_blank: true %>
+    </div>
+
     <%= f.submit %>
 <% end %>
