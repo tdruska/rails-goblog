@@ -16,6 +16,8 @@
     </div>
 <% end %>
 
-<div class="mt-4 mb-16 flex justify-center">
-    <%== @pagy.series_nav if @pagy.last > 1 %>
-</div>
+<% if @pagy.last > 1 %>
+  <div class="mt-4 mb-16 flex justify-center">
+      <%== @pagy.series_nav %>
+  </div>
+<% end %>
