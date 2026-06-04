@@ -3,7 +3,7 @@ class PostsController < ApplicationController
   before_action :set_blog_post, except: %i[index new create]
 
   def index
-    @posts = user_signed_in? ? Post.all : Post.published
+    @posts = user_signed_in? ? Post.sorted : Post.published
   end
 
   def show

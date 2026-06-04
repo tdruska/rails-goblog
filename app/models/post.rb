@@ -2,9 +2,10 @@ class Post < ApplicationRecord
   validates :title, presence: true
   validates :body, presence: true
 
-  scope :draft, -> { where(published_at: nil) }
-  scope :published, -> { where("published_at <= ?", Time.new) }
-  scope :scheduled, -> { where("published_at > ?", Time.new) }
+  scope :sorted, -> { order published_at: :asc, updated_at: :asc }
+  scope :draft, -> { where published_at: nil }
+  scope :published, -> { where "published_at <= ?", Time.new }
+  scope :scheduled, -> { where "published_at > ?", Time.new }
 
   def draft?
     published_at.nil?
